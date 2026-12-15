@@ -1,23 +1,21 @@
 
 import java.util.Objects;
 
-/**
- * Описує матч спортивної ліги.
- */
-public final class Match {
+/** Спільний абстрактний клас матчів спортивної ліги. */
+public abstract class Match {
     private final String homeTeam;
     private final String awayTeam;
     private final int homeScore;
     private final int awayScore;
     private final int attendance;
+    private final MatchKind kind;
 
-    public Match(String homeTeam, String awayTeam,
-                 int homeScore, int awayScore, int attendance) {
+    protected Match(String homeTeam, String awayTeam,
+                    int homeScore, int awayScore,
+                    int attendance, MatchKind kind) {
 
-        Objects.requireNonNull(homeTeam, "Назва команди не може бути null");
-        Objects.requireNonNull(awayTeam, "Назва команди не може бути null");
-
-        if (homeTeam.isBlank() || awayTeam.isBlank()) {
+        if (homeTeam == null || homeTeam.isBlank()
+                || awayTeam == null || awayTeam.isBlank()) {
             throw new IllegalArgumentException("Назва команди не може бути порожньою");
         }
 
@@ -30,11 +28,10 @@ public final class Match {
         this.homeScore = homeScore;
         this.awayScore = awayScore;
         this.attendance = attendance;
+        this.kind = Objects.requireNonNull(kind);
     }
 
     public static Match fromCsv(String line) {
-        Objects.requireNonNull(line, "Рядок не може бути null");
-
         String[] fields = line.split(";", -1);
 
         if (fields.length != 5) {
@@ -42,7 +39,7 @@ public final class Match {
         }
 
         try {
-            return new Match(
+            return new LeagueMatch(
                 fields[0].trim(),
                 fields[1].trim(),
                 Integer.parseInt(fields[2].trim()),
@@ -50,9 +47,7 @@ public final class Match {
                 Integer.parseInt(fields[4].trim())
             );
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(
-                "Числове поле має помилковий формат", e
-            );
+            throw new IllegalArgumentException("Неправильний числовий формат", e);
         }
     }
 
@@ -76,15 +71,14 @@ public final class Match {
         return attendance;
     }
 
-    public int getTotalGoals() {
-        return homeScore + awayScore;
+    public MatchKind getKind() {
+        return kind;
     }
 
-    @Override
-    public String toString() {
-        return String.format(
-            "%s — %s: %d:%d, відвідуваність: %d",
-            homeTeam, awayTeam, homeScore, awayScore, attendance
-        );
-    }
+   public int getTotalGoals() {
+    return homeScore + awayScore;
+}
+
+    /** Повертає кількість очок за результат матчу. */
+    public abstract int calculatePoints();
 }

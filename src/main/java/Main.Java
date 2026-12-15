@@ -68,9 +68,25 @@ public class Main {
             Files.writeString(output, report.toString(), StandardCharsets.UTF_8);
 
             System.out.println(report);
+            demonstratePolymorphism();
 
-        } catch (IOException e) {
+                } catch (IOException e) {
             System.out.println("Помилка роботи з файлом: " + e.getMessage());
         }
     }
+    private static void demonstratePolymorphism() {
+    List<Match> examples = List.of(
+        new LeagueMatch("Львів", "Динамо", 2, 1, 10000),
+        new PlayoffMatch("Шахтар", "Карпати", 1, 0, 15000)
+    );
+
+    System.out.println("\nПеревірка поліморфізму:");
+
+    for (Match match : examples) {
+        System.out.println(
+            match.getKind().getLabel() + ": "
+            + match.calculatePoints() + " очки"
+        );
+    }
+}
 }
