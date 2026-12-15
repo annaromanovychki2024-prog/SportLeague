@@ -1,0 +1,42 @@
+name: Python OOP Lab 7
+
+on:
+  push:
+    branches: ["*"]
+  pull_request:
+    branches: ["*"]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.12"]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run tests
+        run: python -m pytest tests/lab7 -v
+
+      - name: Ruff check
+        run: ruff check src/kzp_lab07 tests/lab7
+
+      - name: Ruff format check
+        run: ruff format --check src/kzp_lab07 tests/lab7
+
+      - name: Build wheel
+        run: python -m build --wheel
