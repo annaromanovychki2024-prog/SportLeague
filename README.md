@@ -68,3 +68,20 @@ java -cp out CsvExporterTest
 Вхідні дані основної програми знаходяться у файлі `data/input.csv`.
 
 Результат роботи зберігається у `out/report.txt`.
+## Лабораторна робота №6 — Обробка даних засобами Python
+
+Варіант 17 — Спортивна ліга.
+
+### Структура
+- `src/kzp_lab06/loader.py` — читання та перевірка CSV.
+- `src/kzp_lab06/analysis.py` — аналіз матчів.
+- `src/kzp_lab06/reporting.py` — формування звіту.
+- `src/kzp_lab06/cli.py` — запуск програми.
+- `tests/` — автоматичні тести.
+- `data/matches_python.csv` — вхідні дані.
+
+### Запуск
+Встановлення залежностей:
+
+```bash
+python -m pip install -e ".[dev]"
